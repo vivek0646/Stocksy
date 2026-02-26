@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alonak - Invest Smart</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" type="image" href="stocksy.png">
+ 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+  <div class="logo"><img src="stocksy.jpg" alt=""></div>
+  <nav>
+    <a href="signup.html">Signup</a>
+    <a href="about.html">About</a>
+    <a href="about.html">Products</a>
+    <a href="princing.html">Pricing</a>
+    <a href="#">Support</a> 
+    <i class="fa-solid fa-bars hamburger"></i>    
+  </nav>
+</header>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-img">
+      <img src="signupimage.png" alt="Signup illustration">
+    </div>
+    <div class="hero-text">
+      <h1>Open a free demat and trading account online</h1>
+      <p>Join a community of 1.6+ crore investors and traders with Alonak</p>
+      <div class="signup-box">
+        <input type="text" placeholder="Enter your mobile number">
+        <button>Get OTP</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment Options -->
+  <section class="investments">
+    <h2>Investment options with Stocksy demat account</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="stockimg.png" alt="Stocks">
+        <h3>Stocks</h3>
+        <p>Invest in exchange-listed securities</p>
+      </div>
+      <div class="card">
+        <img src="mutalfund.png" alt="Mutual Funds">
+        <h3>Mutual Funds</h3>
+        <p>Commission-free direct mutual funds</p>
+      </div>
+      <div class="card">
+        <img src="ipo.png" alt="IPO">
+        <h3>IPO</h3>
+        <p>Apply instantly via UPI</p>
+      </div>
+      <div class="card">
+        <img src="f&o.png" alt="F&O">
+        <h3>F&O</h3>
+        <p>Hedge & manage risk with F&O trading</p>
+      </div>
+    </div>
+    <button class="cta">Explore Investments</button>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="steps">
+    <h2>Steps to open a demat account with Stocksy</h2>
+    <div class="steps-content">
+      <img src="opendemate.png" alt="Steps illustration">
+      <ol>
+        <li>Enter the requested details</li>
+        <li>Complete e-sign & verification</li>
+        <li>Start investing!</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits">
+    <h2>Benefits of opening an Stocksy demat account</h2>
+    <div class="benefits-content">
+      <img src="unbeatable.png" alt="Benefits">
+      <ul>
+        <li><strong>Unbeatable pricing:</strong> Zero charges for equity & mutual fund investments</li>
+        <li><strong>Best investing experience:</strong> Simple & intuitive trading platform</li>
+        <li><strong>No spam or gimmicks:</strong> 100% transparent and reliable</li>
+        <li><strong>The Alonak universe:</strong> Free access to entire ecosystem</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Accounts Section -->
+  <section class="accounts">
+    <h2>Account Types</h2>
+    <div class="account-cards">
+      <div class="account-card">👤 Individual Account</div>
+      <div class="account-card">👨‍👩‍👦 HUF Account</div>
+      <div class="account-card">🌍 NRI Account</div>
+      <div class="account-card">👶 Minor Account</div>
+      <div class="account-card">🏢 Corporate / LLP</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-logo"><img src="stocksy.jpg" alt="Alonak Logo"></div>
+      <p>© 2025 Alonak Investments Ltd. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>Account</h4>
+        <a href="#">Open demat account</a>
+        <a href="#">Fund transfer</a>
+        <a href="#">Referral program</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact us</a>
+        <a href="#">Support portal</a>
+        <a href="#">How to file a complaint?</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press & media</a>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <a href="#">Upcoming IPOs</a>
+        <a href="#">Brokerage charges</a>
+        <a href="#">Markets</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.querySelector(".signup-box button").addEventListener("click", function () {
+    const mobileInput = document.querySelector(".signup-box input").value.trim();
+
+    // Step 1: Check if mobile number is 10 digits
+    if (!/^\d{10}$/.test(mobileInput)) {
+      alert("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    // Step 2: Generate random 4-digit OTP
+    const otp = Math.floor(1000 + Math.random() * 9000); 
+    alert("Your OTP is: " + otp);
+
+    // Step 3: Ask user to enter OTP
+    const userOtp = prompt("Enter the OTP sent to your mobile:");
+
+    // Step 4: Validate OTP
+    if (userOtp == otp) {
+      alert("OTP Verified ✅ Redirecting...");
+      window.location.href = "dashboard.html"; // redirect on success
+    } else {
+      alert("Invalid OTP ❌ Please try again.");
+    }
+  });
+</script>
+
+
+</body>
+</html>

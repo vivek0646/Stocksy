@@ -1,0 +1,283 @@
+.navbar_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: linear-gradient(90deg, #0077cc, #00c6ff);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo img {
+  height: 50px;
+  border-radius: 8px;
+}
+
+.nav_links {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+.nav_links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav_links li a:hover {
+  color: #ffeb3b;
+  text-shadow: 0px 0px 6px rgba(255, 235, 59, 0.8);
+}
+
+.hamburger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: white;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+  .nav_links li a {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background: #fff;
+  padding: 15px 40px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  color: #0066cc;
+  margin: 0;
+}
+
+header nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.container {
+  width: 85%;
+  max-width: 900px;
+  margin: 50px auto;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+hr {
+  margin: 25px auto;
+  width: 80px;
+  border: 1px solid #ccc;
+}
+
+.content {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+.people {
+  margin-top: 40px;
+}
+
+.people h2 {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.person {
+  width: 150px;
+  transition: 2s;;
+}
+
+.person img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: 1s;
+}
+
+.person h4  {
+  margin: 12px 0 5px;
+  font-size: 15px;
+  
+}
+.person a {
+  text-decoration: none;
+  color: black;
+}
+
+.person p {
+  font-size: 13px;
+  color: #777;
+  margin: 0;
+  transition: 1.5;
+}
+.person img:hover {
+  transform: scale(1.1);
+}
+
+.person:hover{
+  box-shadow: 2px 2px 8px black;
+  background-color:rgb(73, 168, 252);
+}
+@media (max-width: 768px) {
+  .team {
+    gap: 25px;
+  }
+}
+.footer {
+  background: linear-gradient(90deg, #0077cc, #00c6ff);
+  padding: 50px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer1 {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  max-width: 300px;
+}
+
+.footer-logo p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+#FooterImage img {
+  height: 45px;
+}
+
+.footer1 ul {
+  list-style: none;
+}
+
+.footer1 ul li {
+  margin: 8px 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.footer1 ul li b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* Social Icons */
+.social-icons {
+  margin-top: 15px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  color: #333;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #0077cc;
+}
+.footer {
+  background-color: #f3f5f7;
+  padding: 50px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer1 {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  max-width: 220px;
+}
+
+.footer-logo p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: white;
+  line-height: 1.5;
+}
+
+#FooterImage img {
+  height: 45px;
+}
+
+.footer1 ul {
+  list-style: none;
+}
+
+.footer1 ul li {
+  margin: 8px 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.footer1 ul li b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* Social Icons */
+.social-icons {
+  margin-top: 15px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  color: #333;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #0077cc;
+}

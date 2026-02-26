@@ -1,0 +1,105 @@
+/* login.css - theme matched to your dashboard */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+ /* Simplified navbar styles (matching your screenshot) */
+.topbar {
+  background: linear-gradient(90deg, #00a8ff 0%, #0077d6 100%);
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  box-shadow: 0 6px 18px rgba(2,35,78,0.07);
+}
+.topbar-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:16px;
+  justify-content:space-between;
+}
+.brand img { width:46px; height:46px; border-radius:10px; object-fit:cover; background:#fff; padding:6px; }
+
+.topnav { display:flex; gap:26px; align-items:center; justify-content:center; flex:1; }
+.topnav .nav-link {
+  color: rgba(255,255,255,0.95);
+  font-weight:600;
+  text-decoration:none;
+  padding:8px 10px; border-radius:8px;
+  transition: all .15s ease;
+}
+.topnav .nav-link:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.topnav .nav-link.active { background: #fff; color:#0077d6; box-shadow:0 8px 22px rgba(10,60,140,0.12); }
+
+.hamburger {
+  display:none; background:transparent; color:#fff; border:0; font-size:20px; cursor:pointer;
+  padding:8px 10px; border-radius:8px;
+}
+
+/* responsive: hide center nav links, show hamburger */
+@media (max-width:900px){
+  .topnav { display:none; }
+  .hamburger { display:inline-block; }
+}
+
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --accent: #007bff;
+  --muted: #6b7280;
+  --text: #0f172a;
+}
+
+*{box-sizing:border-box}
+body,html { height:100%; margin:0; font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--bg); color:var(--text); }
+
+.login-root {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:14px;
+  padding:28px;
+}
+
+.login-card {
+  width:440px;
+  max-width:96%;
+  background:var(--card);
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 10px 30px rgba(20,30,60,0.06);
+  border: 1px solid rgba(15,23,42,0.02);
+}
+
+.brand-row { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.brand-row .brand-logo { width:44px; height:44px; border-radius:8px; object-fit:cover; }
+.login-card h2 { margin:8px 0 6px; }
+.login-card .small.muted { color:var(--muted); font-size:13px; margin-bottom:10px; }
+
+.login-form label { display:block; font-weight:600; margin-top:10px; font-size:13px; color:#334155; }
+.login-form input {
+  width:100%; padding:10px 12px; margin-top:6px;
+  border-radius:8px; border:1px solid #e6e9ef; font-size:14px;
+  outline:none;
+}
+.login-form input:focus { box-shadow: 0 6px 20px rgba(11,99,255,0.08); border-color: rgba(11,99,255,0.16); }
+
+.actions { display:flex; gap:10px; margin-top:14px; align-items:center; }
+.primary {
+  background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer;
+  font-weight:600;
+}
+.ghost {
+  background:transparent; color:var(--accent); border:1px solid rgba(11,99,255,0.12); padding:10px 12px; border-radius:8px; cursor:pointer;
+}
+
+.file-row { display:flex; gap:10px; margin-top:12px; align-items:center; flex-wrap:wrap; }
+.file-label {
+  padding:8px 10px; border-radius:8px; border:1px dashed #e2e8f0; cursor:pointer; background:transparent;
+  font-size:13px;
+}
+
+.error-msg { color:#b91c1c; margin-top:8px; font-size:13px; min-height:18px; }
+.info-msg { color:#0b63ff; margin-top:8px; font-size:13px; min-height:18px; }
+
+.hint code { background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:12px }
+
+.login-footer { color:var(--muted); font-size:13px; margin-top:4px; }

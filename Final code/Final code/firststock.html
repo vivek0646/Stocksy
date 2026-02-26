@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Dashboard</title>
+  <link rel="stylesheet" href="stylestock.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">Trading Platform</div>
+    <ul class="menu">
+      <li>📊 Dashboard</li>
+      <li>📈 Markets</li>
+      <li>💼 Portfolio</li>
+      <li>⚙ Settings</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <ul>
+        <li class="active">EUR/USD</li>
+        <li>Bitcoin</li>
+        <li>Ethereum</li>
+        <li>Gold</li>
+        <li>Oil WTI</li>
+        <li>Oil Brent</li>
+      </ul>
+      <div class="balance">Balance: <span>$3,367.50</span></div>
+    </nav>
+
+    <!-- Charts Section -->
+    <section class="charts">
+      <div class="chart-container">
+        <canvas id="mainChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="candlestickChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Trading Controls -->
+    <section class="controls">
+      <button class="buy">BUY ↑</button>
+      <button class="sell">SELL ↓</button>
+    </section>
+  </main>
+
+  <!-- Right Sidebar -->
+  <aside class="rightbar">
+    <h3>Trading Market</h3>
+    <ul class="market-list">
+      <li><span>ETH</span> <span class="up">▲ +2.3%</span></li>
+      <li><span>BTC</span> <span class="down">▼ -1.1%</span></li>
+      <li><span>XRP</span> <span class="up">▲ +0.8%</span></li>
+    </ul>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

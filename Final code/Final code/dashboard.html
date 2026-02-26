@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stocksy Trading</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="icon" type="image/jpeg" href="stocksy.jpg">
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <div class="brand">
+          <a href="#" class="brand-link" id="brandLink">
+            <div class="brand">
+              <img src="stocksy.jpg" alt="Stocksy Logo" class="brand-logo" />
+              <h2>STOCKSY</h2>
+            </div>
+          </a>
+      </div>
+      <nav>
+        <a href="#" class="active" onclick="showSection('dashboard', event)">Dashboard</a>
+        <a href="#" onclick="showSection('portfolio', event)">Portfolio</a>
+        <a href="#" onclick="showSection('orders', event)">Orders</a>
+        <a href="#" onclick="showSection('news', event)">Financial News</a>
+        <a href="#" onclick="showSection('profile', event)">User Profile</a>
+      </nav>
+    </div>
+    <div class="footer">© 2025 StocksyPro</div>
+  </div>
+
+  <div class="main">
+    <div id="dashboard" class="section">
+      <div class="header-row">
+        <div>
+          <h1>Dashboard</h1>
+          <div class="small">Quick overview & trading</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <div class="small muted">Logged in as <strong id="profileName_small">Guest</strong></div>
+        </div>
+      </div>
+
+      <div class="wallet card">
+        <div class="left">
+          <div>
+            <h3>Wallet Balance</h3>
+            <div class="small muted" id="wallet-sub">Available funds for trading</div>
+            <div style="font-size:20px; font-weight:700; margin-top:6px;" id="wallet-balance">₹100,000</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button onclick="addMoneyPrompt()">➕ Add Money</button>
+          <button onclick="showSection('portfolio')">View Portfolio</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" id="stockSymbol" placeholder="Stock Symbol (e.g. AAPL)" />
+            <button onclick="fetchStockData()">Get Stock</button>
+            <input type="number" id="stockQty" placeholder="Qty" min="1" />
+            <select id="orderType">
+              <option value="BUY">Buy</option>
+              <option value="SELL">Sell</option>
+            </select>
+            <button onclick="handleOrder()">Place Order</button>
+          </div>
+          <div class="small muted">Current Symbol: <strong id="currentSym">—</strong></div>
+        </div>
+
+        <div class="grid" style="margin-top:16px;">
+          <div class="chart-area card" id="chartCard">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong id="chartTitle">Stock Chart</strong>
+                <div class="small muted" id="chartSubtitle">Realtime/Latest quote</div>
+              </div>
+              <div class="small muted">Last updated: <span id="lastUpdated">—</span></div>
+            </div>
+            <canvas id="stockChart"></canvas>
+            <div style="display:flex; gap:10px; margin-top:8px;">
+              <div class="small muted">Open: <span id="valOpen">—</span></div>
+              <div class="small muted">High: <span id="valHigh">—</span></div>
+              <div class="small muted">Low: <span id="valLow">—</span></div>
+              <div class="small muted">Close: <span id="valClose">—</span></div>
+            </div>
+          </div>
+
+          <div class="right-vertical">
+            <div class="card" id="portfolioSummary">
+              <strong>Portfolio Summary</strong>
+              <div class="small muted" id="portfolioCount">No holdings</div>
+              <table style="margin-top:10px;">
+                <thead>
+                  <tr><th>Symbol</th><th>Qty</th><th>Avg</th></tr>
+                </thead>
+                <tbody id="portfolio-summary-body"></tbody>
+              </table>
+            </div>
+
+            <div class="card" id="ordersSummary">
+              <strong>Today's Orders</strong>
+              <div class="small muted" id="ordersCount">No orders</div>
+              <table style="margin-top:10px;">
+                <thead>
+                  <tr><th>Type</th><th>Sym</th><th>Qty</th></tr>
+                </thead>
+                <tbody id="orders-summary-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="portfolio" class="section" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h1>Portfolio</h1>
+          <div class="small muted">Holdings & their current values</div>
+        </div>
+        <div>
+          <button onclick="refreshPortfolioPrices()">Refresh Prices</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Quantity</th>
+              <th>Avg Price (₹)</th>
+              <th>Current Price (₹)</th>
+              <th>Total Value (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="portfolio-body">
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="orders" class="section" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h1>Orders</h1>
+          <div class="small muted">History of buys & sells (persisted locally)</div>
+        </div>
+        <div>
+          <button onclick="clearOrders()">Clear Orders</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Symbol</th><th>Qty</th><th>Price</th><th>Date</th></tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="news" class="section" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h1>Financial News</h1>
+          <div class="small muted">Top market headlines</div>
+        </div>
+        <div>
+          <button onclick="loadNews(true)">Refresh News</button>
+        </div>
+      </div>
+
+      <div class="card news-list" id="news-container">
+        Loading news...
+      </div>
+    </div>
+
+    <div id="profile" class="section" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h1>User Profile</h1>
+          <div class="small muted">Your account details are stored locally in browser</div>
+        </div>
+        <div>
+          <button onclick="exportProfile()">Export Profile</button>
+        </div>
+      </div>
+
+      <div class="card profile-container">
+        <label>Name</label>
+        <input type="text" id="userName" placeholder="Your full name" />
+
+        <label for="userPhone">Mobile Number</label>
+        <input 
+          type="text" 
+          id="userPhone" 
+          name="userPhone" 
+          maxlength="10" 
+          inputmode="numeric" 
+          pattern="[0-9]{10}" 
+          placeholder="Enter your mobile number" 
+          required
+        />
+        <span id="phone-error" class="error-msg"></span>
+
+        <label>Email</label>
+        <input type="email" id="userEmail" placeholder="you@domain.com" />
+
+        <label>Country</label>
+        <input type="text" id="userCountry" placeholder="India" />
+
+        <button style="margin-top:14px;" onclick="saveProfile()" id="btnSaveProfile">💾 Save Profile</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

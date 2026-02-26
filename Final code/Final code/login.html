@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stocksy — Login / Signup</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+  <link rel="icon" href="stocksy.jpg" type="image/jpeg" />
+</head>
+<body>
+  <!-- NAVBAR: simplified (logo left, links center/right, hamburger) -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <a href="#" class="brand" id="navHome" aria-label="Stocksy Home">
+      <img src="stocksy.jpg" alt="Stocksy logo" />
+    </a>
+
+    <nav class="topnav" role="navigation" aria-label="Main navigation">
+      <a href="#" data-target="dashboard" class="nav-link active">Signup</a>
+      <a href="about.html" data-target="portfolio" class="nav-link">About</a>
+      <a href="product.html" data-target="orders" class="nav-link">Products</a>
+      <a href="princing.html" data-target="news" class="nav-link">Pricing</a>
+      <a href="form.html" data-target="profile" class="nav-link">Support</a>
+    </nav>
+
+    <button id="hamburgerBtn" class="hamburger" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+  <div class="login-root">
+    <div class="card login-card">
+      <div class="brand-row">
+        <img src="stocksy.jpg" alt="Stocksy" class="brand-logo" onerror="this.style.display='none'"/>
+        <h1>STOCKSY</h1>
+      </div>
+
+      <h2 id="modeTitle">Login</h2>
+      <p class="small muted">Sign up or login to continue to your Stocksy dashboard.</p>
+
+      <form id="authForm" class="login-form" autocomplete="off">
+        <label for="name">Name</label>
+        <input id="name" placeholder="Full name" required />
+
+        <label for="phone">Mobile number</label>
+        <input id="phone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10"/>
+
+        <label for="email">Email (optional)</label>
+        <input id="email" placeholder="you@domain.com" type="email" />
+
+        <label for="country">Country</label>
+        <input id="country" placeholder="India" value="India" />
+
+        <!-- NEW: password fields -->
+        <label for="password">Password</label>
+        <input id="password" placeholder="Choose a secure password" type="password" />
+
+        <label for="confirmPassword" id="confirmLabel" style="display:none">Confirm Password</label>
+        <input id="confirmPassword" placeholder="Confirm password" type="password" style="display:none" />
+
+        <div id="error" class="error-msg" role="alert" aria-live="polite"></div>
+        <div id="info" class="info-msg" aria-live="polite"></div>
+
+        <div class="actions">
+          <button id="primaryBtn" class="primary" type="submit">Login</button>
+          <button id="switchBtn" type="button" class="ghost">Switch to Signup</button>
+        </div>
+
+        <div class="file-row">
+          <input id="uploadJSON" type="file" accept="application/json" style="display:none" />
+          <button id="uploadBtn" type="button" class="file-label">Upload profile JSON</button>
+          <button id="clearBtn" type="button" class="file-label ghost">Clear saved profile</button>
+        </div>
+
+        <div class="hint small muted">
+          After login or signup you'll be redirected to the dashboard.
+        </div>
+      </form>
+    </div>
+
+    <div class="login-footer">© 2025 StocksyPro</div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
